@@ -169,7 +169,7 @@ export function generarPdf({ datosGenerales, items, logo }) {
     doc.setFontSize(8.5);
     doc.setTextColor(107, 114, 128);
     
-    const textoContacto = "WhatsApp: +54 9 299-476148  |  Instagram: mattekudasai.servicios";
+    const textoContacto = "WhatsApp: +54 9 2995 47-6148  |  Instagram: mattekudasai.servicios";
 doc.text(textoContacto, 196, posicionFooterY, { align: 'right' });
     
     // Opcional: Número de página en el extremo inferior central
