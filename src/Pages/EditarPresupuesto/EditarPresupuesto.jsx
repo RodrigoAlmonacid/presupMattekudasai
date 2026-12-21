@@ -4,7 +4,8 @@ import DatosGenerales from './../../Components/DatosGenerales/DatosGenerales';
 import FormItem from './../../Components/FormItem/FormItem';
 import TablaItems from './../../Components/TablaItems/TablaItems';
 import BotonExport from './../../Components/BotonExport/BotonExport';
-import Observaciones from '../../Components/Observaciones/Observaciones'; // <-- Importamos Observaciones
+import Observaciones from '../../Components/Observaciones/Observaciones';
+import { aISO, hoyISO } from '../../utils/fechas';
 
 export default function EditarPresupuesto() {
   const { id } = useParams(); 
@@ -20,10 +21,10 @@ export default function EditarPresupuesto() {
     return encontrado 
       ? { 
           cliente: encontrado.cliente, 
-          fecha: encontrado.fecha, 
+          fecha: aISO(encontrado.fecha), 
           observacionesGenerales: encontrado.observaciones || '' // <-- Cargamos la nota guardada
         }
-      : { cliente: '', fecha: new Date().toISOString().split('T')[0], observacionesGenerales: '' };
+      : { cliente: '', fecha: hoyISO(), observacionesGenerales: '' };
   });
 
   // 2. Precargamos los renglones (ítems) buscando por ID
@@ -85,7 +86,7 @@ export default function EditarPresupuesto() {
       <h2 className="text-3xl font-bold text-gray-800 mb-6">✏️ Editar Presupuesto</h2>
       
       {/* Mantenemos la consistencia de props con la pantalla NuevoPresupuesto */}
-      <DatosGenerales onChangeDatos={handleDatosGeneralesChange} datos={datosGenerales} />
+      <DatosGenerales datos={datosGenerales} onChangeDatos={handleDatosGeneralesChange} />
       <FormItem onAgregarItem={handleAgregarItem} />
       
       <h3 className="text-xl font-semibold text-gray-700 mb-4">Resumen del Presupuesto</h3>

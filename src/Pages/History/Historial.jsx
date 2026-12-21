@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import BotonExport from './../../Components/BotonExport/BotonExport';
 import { Ruteo } from '../../const/routes';
+import { formatearFecha } from '../../utils/fechas';
 
 export default function Historial() {
 
@@ -16,7 +17,7 @@ export default function Historial() {
     if (window.confirm("¿Estás segura de que querés borrar este presupuesto?")) {
       const nuevoHistorial = historial.filter(presupuesto => presupuesto.id !== idParaBorrar);
       setHistorial(nuevoHistorial);
-      localStorage.setItem('presupuestos', JSON.stringify(nuevoHistorial));
+      localStorage.setItem('presupMattekudasai', JSON.stringify(nuevoHistorial));
     }
   };
 
@@ -49,7 +50,7 @@ export default function Historial() {
                 <div className="flex items-center gap-3 mb-1">
                   <h3 className="text-xl font-bold text-gray-900">{presupuesto.cliente}</h3>
                   <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">
-                    {presupuesto.fecha}
+                    {formatearFecha(presupuesto.fecha)}
                   </span>
                 </div>
 
@@ -82,8 +83,8 @@ export default function Historial() {
                   <BotonExport
                     datosGenerales={{
                       cliente: presupuesto.cliente,
-                      vendedor: presupuesto.vendedor,
-                      fecha: presupuesto.fecha
+                      fecha: presupuesto.fecha,
+                      observacionesGenerales: presupuesto.observaciones || ''
                     }}
                     items={presupuesto.items}
                   />
