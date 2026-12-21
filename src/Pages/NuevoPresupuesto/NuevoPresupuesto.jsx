@@ -4,9 +4,10 @@ import FormItem from './../../Components/FormItem/FormItem';
 import TablaItems from './../../Components/TablaItems/TablaItems';
 import BotonExport from './../../Components/BotonExport/BotonExport';
 import Observaciones from '../../Components/Observaciones/Observaciones';
+import { hoyISO } from '../../utils/fechas';
 
 export default function NuevoPresupuesto() {
-  const [datosGenerales, setDatosGenerales] = useState({ cliente: '', fecha: new Date().toLocaleDateString('es-AR').replace(/\//g, '-'), observacionesGenerales: '' });
+  const [datosGenerales, setDatosGenerales] = useState({ cliente: '', fecha: hoyISO(), observacionesGenerales: '' });
   const [items, setItems] = useState([]);
 
   // Generamos un ID único para ESTE presupuesto entero apenas se entra a la pantalla
@@ -79,7 +80,7 @@ export default function NuevoPresupuesto() {
     <div className="p-6 max-w-6xl mx-auto bg-gray-50 min-h-screen pb-20">
       <h2 className="text-3xl font-bold text-gray-800 mb-6">Crear Nuevo Presupuesto</h2>
 
-      <DatosGenerales onChangeDatos={handleDatosGeneralesChange} />
+      <DatosGenerales datos={datosGenerales} onChangeDatos={handleDatosGeneralesChange} />
       <FormItem onAgregarItem={handleAgregarItem} />
 
       <h3 className="text-xl font-semibold text-gray-700 mb-4">Resumen del Presupuesto</h3>
